@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+
+<h:head>
+    <title>LabFinance - Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #142b49;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            width: 380px;
+            box-shadow: 0 15px 40px #00000030;
+        }
+
+        h1 { color: #142b49; }
+        p { color: #64748b; }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            background: #142b49;
+            color: white;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+    <div class="login-card">
+
+        <h1>LabFinance</h1>
+        <p>Laboratory Financial Management</p>
+
+        <h2>Welcome back</h2>
+
+        <form method="post"
+              action="#{request.contextPath}/j_security_check">
+
+            <label for="email">Email address</label>
+
+            <input id="email"
+                   type="email"
+                   name="j_username"
+                   required="required"/>
+
+            <label for="password">Password</label>
+
+            <input id="password"
+                   type="password"
+                   name="j_password"
+                   required="required"/>
+
+            <button type="submit">Sign in</button>
+
+        </form>
+
+    </div>
+
+</h:body>
+</html>

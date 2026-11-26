@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>LabFinance - Projects</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .header {
+            background: #142b49;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        .header a {
+            color: white;
+            margin-right: 25px;
+            text-decoration: none;
+        }
+
+        .container {
+            margin: 30px 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+        }
+    </style>
+<h:outputStylesheet library="css" name="style.css"/>
+            </h:head>
+
+<h:body>
+
+    <div class="header">
+        <h1>LabFinance</h1>
+        <h:link outcome="index" value="Dashboard"/>
+        <h:link outcome="projects" value="Projects"/><h:link outcome="expenses" value="Expenses"/>
+    </div>
+
+    <div class="container">
+
+        <h2>Research Project Management</h2>
+
+        <h:form id="form">
+
+            <p:messages id="messages" showDetail="true"/>
+
+            <p:commandButton value="New Project"
+                             icon="pi pi-plus"
+                             action="#{projectController.prepareNew}"
+                             process="@this"
+                             update="dialogContent"
+                             resetValues="true"
+                             oncomplete="PF('projectDialog').show()"/>
+
+            <p:dataTable id="table"
+                         value="#{projectController.projects}"
+                         var="project"
+                         paginator="true"
+                         rows="10"
+                         stripedRows="true"
+                         style="margin-top:25px">
+
+                <p:column headerText="ID">
+                    #{project.id}
+                </p:column>
+
+                <p:column headerText="Project Name"
+                          filterBy="#{project.name}"
+                          sortBy="#{project.name}">
+                    #{project.name}
+                </p:column>
+
+                <p:column headerText="Description">
+                    #{project.description}
+                </p:column>
+
+                <p:column headerText="Budget">
+                    <h:outputText value="#{project.budget}">
+                        <f:convertNumber type="currency"
+                            currencySymbol="EUR " locale="en-US"/>
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Actions">
+
+                    <p:commandButton icon="pi pi-pencil"
+                        title="Edit"
+                        action="#{projectController.edit(project.id)}"
+                        process="@this"
+                        update=":form:dialogContent"
+                        resetValues="true"
+                        oncomplete="PF('projectDialog').show()"/>
+
+                    <p:commandButton icon="pi pi-trash"
+                        title="Delete"
+                        styleClass="ui-button-danger"
+                        action="#{projectController.delete(project.id)}"
+                        process="@this"
+                        update=":form:table :form:messages">
+
+                        <p:confirm header="Confirm deletion"
+                            message="Delete this research project?"
+                            icon="pi pi-exclamation-triangle"/>
+
+                    </p:commandButton>
+
+                </p:column>
+
+            </p:dataTable>
+
+            <p:dialog header="Research Project"
+                      widgetVar="projectDialog"
+                      modal="true"
+                      width="500"
+                      resizable="false">
+
+                <h:panelGroup id="dialogContent" layout="block">
+
+                    <p:panelGrid columns="2">
+
+                        <p:outputLabel for="name" value="Name"/>
+                        <p:inputText id="name"
+                            value="#{projectController.selectedProject.name}"
+                            required="true"
+                            maxlength="150"/>
+
+                        <p:outputLabel for="description"
+                                       value="Description"/>
+                        <p:inputTextarea id="description"
+                            value="#{projectController.selectedProject.description}"/>
+
+                        <p:outputLabel for="budget" value="Budget"/>
+                        <p:inputNumber id="budget"
+                            value="#{projectController.selectedProject.budget}"
+                            decimalPlaces="2"
+                            minValue="0"
+                            maxValue="9999999999.99"
+                            required="true"/>
+
+                    </p:panelGrid>
+
+                    <p:commandButton value="Save"
+                        icon="pi pi-check"
+                        action="#{projectController.save}"
+                        process="dialogContent"
+                        update=":form:table :form:messages dialogContent"
+                        oncomplete="if (!args.validationFailed) PF('projectDialog').hide()"/>
+
+                </h:panelGroup>
+
+            </p:dialog>
+
+            <p:confirmDialog global="true">
+                <p:commandButton value="Yes"
+                    type="button"
+                    styleClass="ui-confirmdialog-yes"/>
+                <p:commandButton value="No"
+                    type="button"
+                    styleClass="ui-confirmdialog-no"/>
+            </p:confirmDialog>
+
+        </h:form>
+
+    </div>
+
+<div class="footer">
+                LabFinance | Research Laboratory Management System
+            </div>
+            </h:body>
+</html>
+
+

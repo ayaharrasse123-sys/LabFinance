@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             version="3.2">
+
+    <persistence-unit name="LabFinancePU" transaction-type="JTA">
+
+        <jta-data-source>jdbc/LabFinanceDS</jta-data-source>
+
+        <class>com.labfinance.model.Project</class>
+        <class>com.labfinance.model.Expense</class>
+        <class>com.labfinance.model.User</class>
+
+        <properties>
+            <property name="jakarta.persistence.schema-generation.database.action"
+                      value="none"/>
+        </properties>
+
+    </persistence-unit>
+
+</persistence>

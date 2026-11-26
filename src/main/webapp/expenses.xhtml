@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>LabFinance - Expenses</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .header {
+            background: #142b49;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        .header a {
+            color: white;
+            margin-right: 25px;
+            text-decoration: none;
+        }
+
+        .container {
+            margin: 30px 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+        }
+    </style>
+<h:outputStylesheet library="css" name="style.css"/>
+            </h:head>
+
+<h:body>
+
+    <div class="header">
+        <h1>LabFinance</h1>
+        <h:link outcome="index" value="Dashboard"/>
+        <h:link outcome="projects" value="Projects"/>
+        <h:link outcome="expenses" value="Expenses"/>
+    </div>
+
+    <div class="container">
+
+        <h2>Expense Management</h2>
+
+        <h:form id="form">
+
+            <p:messages id="messages" showDetail="true"/>
+
+            <p:commandButton value="New Expense"
+                icon="pi pi-plus"
+                action="#{expenseController.prepareNew}"
+                process="@this"
+                update="dialogContent"
+                resetValues="true"
+                oncomplete="PF('expenseDialog').show()"/>
+
+            <p:dataTable id="table"
+                value="#{expenseController.expenses}"
+                var="expense"
+                paginator="true"
+                rows="10"
+                stripedRows="true"
+                style="margin-top:25px">
+
+                <p:column headerText="Description"
+                    filterBy="#{expense.description}">
+                    #{expense.description}
+                </p:column>
+
+                <p:column headerText="Project"
+                    filterBy="#{expense.project.name}">
+                    #{expense.project.name}
+                </p:column>
+
+                <p:column headerText="Amount"
+                    sortBy="#{expense.amount}">
+                    <h:outputText value="#{expense.amount}">
+                        <f:convertNumber type="currency"
+                            currencySymbol="EUR " locale="en-US"/>
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Category"
+                    filterBy="#{expense.category}">
+                    #{expense.category}
+                </p:column>
+
+                <p:column headerText="Date"
+                    sortBy="#{expense.expenseDate}">
+                    #{expense.expenseDate}
+                </p:column>
+
+                <p:column headerText="Actions">
+
+                    <p:commandButton icon="pi pi-trash"
+                        styleClass="ui-button-danger"
+                        action="#{expenseController.delete(expense.id)}"
+                        process="@this"
+                        update=":form:table :form:messages">
+
+                        <p:confirm header="Confirm deletion"
+                            message="Delete this expense?"
+                            icon="pi pi-exclamation-triangle"/>
+
+                    </p:commandButton>
+
+                </p:column>
+
+            </p:dataTable>
+
+            <p:dialog header="Register Expense"
+                widgetVar="expenseDialog"
+                modal="true"
+                width="550"
+                resizable="false">
+
+                <h:panelGroup id="dialogContent" layout="block">
+
+                    <p:panelGrid columns="2">
+
+                        <p:outputLabel for="project" value="Project"/>
+
+                        <p:selectOneMenu id="project"
+                            value="#{expenseController.projectId}"
+                            required="true">
+
+                            <f:selectItem itemLabel="Select a project"
+                                itemValue="#{null}"
+                                noSelectionOption="true"/>
+
+                            <f:selectItems
+                                value="#{expenseController.projects}"
+                                var="p"
+                                itemLabel="#{p.name}"
+                                itemValue="#{p.id}"/>
+
+                        </p:selectOneMenu>
+
+                        <p:outputLabel for="description"
+                            value="Description"/>
+
+                        <p:inputText id="description"
+                            value="#{expenseController.selectedExpense.description}"
+                            required="true"/>
+
+                        <p:outputLabel for="amount" value="Amount"/>
+
+                        <p:inputNumber id="amount"
+                            value="#{expenseController.selectedExpense.amount}"
+                            decimalPlaces="2"
+                            minValue="0.01"
+                            maxValue="9999999999.99"
+                            required="true"/>
+
+                        <p:outputLabel for="category" value="Category"/>
+
+                        <p:selectOneMenu id="category"
+                            value="#{expenseController.selectedExpense.category}"
+                            required="true">
+
+                            <f:selectItem itemLabel="Equipment" itemValue="Equipment"/>
+                            <f:selectItem itemLabel="Travel" itemValue="Travel"/>
+                            <f:selectItem itemLabel="Software" itemValue="Software"/>
+                            <f:selectItem itemLabel="Personnel" itemValue="Personnel"/>
+                            <f:selectItem itemLabel="Other" itemValue="Other"/>
+
+                        </p:selectOneMenu>
+
+                        <p:outputLabel for="date" value="Date"/>
+
+                        <p:datePicker id="date"
+                            value="#{expenseController.selectedExpense.expenseDate}"
+                            pattern="yyyy-MM-dd"
+                            required="true"/>
+
+                    </p:panelGrid>
+
+                    <p:commandButton value="Save"
+                        icon="pi pi-check"
+                        action="#{expenseController.save}"
+                        process="dialogContent"
+                        update=":form:table :form:messages dialogContent"
+                        oncomplete="if (!args.validationFailed) PF('expenseDialog').hide()"/>
+
+                </h:panelGroup>
+
+            </p:dialog>
+
+            <p:confirmDialog global="true">
+
+                <p:commandButton value="Yes"
+                    type="button"
+                    styleClass="ui-confirmdialog-yes"/>
+
+                <p:commandButton value="No"
+                    type="button"
+                    styleClass="ui-confirmdialog-no"/>
+
+            </p:confirmDialog>
+
+        </h:form>
+
+    </div>
+
+<div class="footer">
+                LabFinance | Research Laboratory Management System
+            </div>
+            </h:body>
+</html>
+

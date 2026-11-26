@@ -1,0 +1,84 @@
+:root {
+    --primary: #142b49;
+    --accent: #2563eb;
+    --background: #f1f5f9;
+    --text: #1e293b;
+    --success: #059669;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+.header {
+    background: linear-gradient(120deg, #142b49, #244d78);
+    box-shadow: 0 4px 15px #00000018;
+}
+
+.header a {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.header a:hover {
+    background: #ffffff25;
+}
+
+.stat-card {
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #00000012;
+}
+
+.stat-card i {
+    color: var(--accent);
+    font-size: 24px;
+}
+
+.section {
+    border: 1px solid #e2e8f0;
+}
+
+.ui-button {
+    border-radius: 7px !important;
+}
+
+.ui-datatable thead th {
+    background: #e8eef6 !important;
+    color: #142b49 !important;
+}
+
+.ui-datatable tbody tr:hover {
+    background: #eff6ff !important;
+}
+
+.ui-dialog {
+    border-radius: 12px !important;
+}
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media (max-width: 800px) {
+    .container {
+        margin: 15px;
+        padding: 15px;
+        overflow-x: auto;
+    }
+}
